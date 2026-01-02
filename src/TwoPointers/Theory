@@ -1,0 +1,191 @@
+**Two Pointer** মানে হলো:
+
+> একই data structure (array / string / linked list) এর উপর **দুটি pointer/index** ব্যবহার করে problem solve করা।
+
+সাধারণত:
+
+* একটি pointer = `left`
+* আরেকটি pointer = `right` / `fast` / `slow`
+
+### 👉 Brute Force vs Two Pointer (Logic)
+
+**Brute Force চিন্তা:**
+
+```text
+প্রতিটা element এর সাথে
+সব element compare করো
+```
+
+⛔ Time Complexity → **O(n²)**
+
+**Two Pointer চিন্তা:**
+
+```text
+একবার array traverse করো
+দুটি pointer intelligent ভাবে move করাও
+```
+
+✅ Time Complexity → **O(n)**
+
+📌 কারণ:
+
+* অপ্রয়োজনীয় comparison বাদ পড়ে
+* আগের result ব্যবহার করে next step নেওয়া হয়
+
+---
+
+## 2️⃣ Why We Use It (কেন ব্যবহার করি)
+
+### ✅ Time Complexity
+
+* O(n²) → **O(n)**
+* Interview এ huge plus point 🔥
+
+### ✅ Space Complexity
+
+* Extra data structure লাগে না
+* **O(1) constant space**
+
+### ✅ Clean & Optimized Code
+
+* Readable
+* Industry standard approach
+
+---
+
+## 3️⃣ When & Where to Use (Problem চিনে নেবো কিভাবে)
+
+### 🔍 Problem statement এ এসব keyword দেখলে সতর্ক হও:
+
+* **Sorted array / sorted string**
+* **Find a pair / triplet**
+* **Remove duplicates**
+* **Reverse array / string**
+* **Check palindrome**
+* **Cycle detection**
+* **Linked List traversal**
+
+---
+
+## 4️⃣ Two Pointer এর দুইটা Main Variation
+
+---
+
+### 🅰️ Opposite Ends (Converging Pointers)
+
+📌 কোথায় ব্যবহার হয়?
+
+* Sorted array
+* Pair sum
+* Palindrome check
+* Reverse array/string
+
+📌 Pointer movement:
+
+```text
+left  → → →
+← ← ←  right
+```
+
+---
+
+### 🅱️ Fast & Slow Pointer
+
+📌 কোথায় ব্যবহার হয়?
+
+* Linked List cycle detection
+* Remove duplicates
+* Sliding Window type problems
+* Middle of linked list
+
+📌 Pointer movement:
+
+```text
+slow → →
+fast → → → →
+```
+
+---
+
+## 5️⃣ Java Templates (🔥 Most Important)
+
+### 🧩 A) Opposite Ends — Java Skeleton
+
+```java
+// Example: Pair Sum / Palindrome / Reverse
+public class TwoPointerOpposite {
+
+    public static void solve(int[] arr, int target) {
+
+        int left = 0;                  // start pointer
+        int right = arr.length - 1;    // end pointer
+
+        while (left < right) {
+
+            int sum = arr[left] + arr[right];
+
+            if (sum == target) {
+                // ✅ desired condition found
+                System.out.println(left + " " + right);
+                return;
+            }
+            else if (sum < target) {
+                // sum ছোট → left বাড়াও
+                left++;
+            }
+            else {
+                // sum বড় → right কমাও
+                right--;
+            }
+        }
+    }
+}
+```
+
+📌 **Key idea মনে রাখো:**
+
+> Sorted array হলে
+> `sum ছোট → left++`
+> `sum বড় → right--`
+
+---
+
+### 🧩 B) Fast & Slow Pointer — Java Skeleton
+
+```java
+// Example: Detect Cycle / Remove Duplicates
+public class FastSlowPointer {
+
+    public static boolean hasCycle(ListNode head) {
+
+        ListNode slow = head;   // 1 step
+        ListNode fast = head;   // 2 steps
+
+        while (fast != null && fast.next != null) {
+
+            slow = slow.next;           // move 1 step
+            fast = fast.next.next;      // move 2 steps
+
+            if (slow == fast) {
+                // 🚨 cycle detected
+                return true;
+            }
+        }
+        return false; // no cycle
+    }
+}
+```
+
+📌 **Golden Rule:**
+
+> Fast যদি Slow কে ধরতে পারে → Cycle আছে
+
+---
+
+## 🧠 Quick Memory Trick (Interview Ready)
+
+* **Sorted + Pair** → Opposite Ends
+* **Linked List + Loop** → Fast & Slow
+* **Remove duplicates** → Fast & Slow
+* **Palindrome** → Opposite Ends
+
